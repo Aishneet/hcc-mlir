@@ -1,0 +1,11 @@
+# ninja log v7
+3	7543	1782773218084043994	lib/Passes/CMakeFiles/obj.HCCPasses.dir/mark_attention_core.cpp.o	9ab4b92cc83b3d4c
+7508	7563	1782771431459778513	lib/Passes/libHCCPasses.a	58abc36d4cc99cb6
+4	163	1782773377047648776	build.ninja	42015dd836af4f43
+4	7491	1782773218085044004	tools/hcc-opt/CMakeFiles/hcc-opt.dir/main.cpp.o	d58c67ea0c9ceb26
+7563	9680	1782771431515779108	tools/hcc-opt/hcc-opt	dbfc2a3073baccd0
+4	155	1782773377047648776	build.ninja	42015dd836af4f43
+3	7380	1782773377061648917	tools/hcc-opt/CMakeFiles/hcc-opt.dir/main.cpp.o	d58c67ea0c9ceb26
+2	7407	1782773377060648908	lib/Passes/CMakeFiles/obj.HCCPasses.dir/mark_attention_core.cpp.o	9ab4b92cc83b3d4c
+7407	7461	1782773384465723918	lib/Passes/libHCCPasses.a	58abc36d4cc99cb6
+7461	9534	1782773384519724466	tools/hcc-opt/hcc-opt	dbfc2a3073baccd0
