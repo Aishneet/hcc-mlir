@@ -1,8 +1,5 @@
 *.mlir
-<<<<<<< Updated upstream
-=======
-*.mlir
 *.ll
 *.o
+*.bin.S
 build/
->>>>>>> Stashed changes
