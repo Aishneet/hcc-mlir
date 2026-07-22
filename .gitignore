@@ -1,5 +1,32 @@
-*.mlir
-*.ll
-*.o
-*.bin.S
+# Build
 build/
+cmake-build-*/
+out/
+
+# Objects / libraries
+*.o
+*.a
+*.so
+*.obj
+*.dll
+*.dylib
+*.lib
+
+# Executables
+*.out
+*.exe
+*.elf
+
+# Generated LLVM artifacts
+*.ll
+*.bc
+*.bin
+*.S
+*.mlir
+
+# Python
+__pycache__/
+*.pyc
+
+# Logs
+*.log
