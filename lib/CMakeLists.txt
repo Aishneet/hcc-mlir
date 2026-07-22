@@ -1,0 +1,3 @@
+add_subdirectory(Dialects)
+add_subdirectory(Passes)
+add_subdirectory(Conversion)
