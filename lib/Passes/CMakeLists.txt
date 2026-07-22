@@ -1,12 +1,18 @@
 add_mlir_library(HCCPasses
   mark_attention_core.cpp
+  EmitCimisaBinary.cpp
+  SplitCimisaHostDevice.cpp
+  ConvertCimisaToRuntimeCallPass.cpp
+
+  DEPENDS
+    MLIRCimPassesIncGen
+    MLIRCimisaPassesIncGen
 
   LINK_LIBS PUBLIC
-  MLIRFuncDialect
-  MLIRLinalgDialect
-  MLIRTensorDialect
-  MLIRArithDialect
-  MLIRMathDialect
-  MLIRPass
-  MLIRIR
+    CIM
+    CIMISA
+    HCCConversions
+    MLIRIR
+    MLIRPass
+    MLIRTransformUtils
 )

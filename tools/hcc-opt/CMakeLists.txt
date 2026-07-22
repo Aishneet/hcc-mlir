@@ -5,6 +5,9 @@ add_mlir_tool(hcc-opt
 target_link_libraries(hcc-opt
   PRIVATE
   HCCPasses
+  HCCConversions
+  CIM
+  CIMISA
   MLIRIR
   MLIRPass
   MLIRSupport
@@ -15,4 +18,7 @@ target_link_libraries(hcc-opt
   MLIRTensorDialect
   MLIRArithDialect
   MLIRMathDialect
+  MLIRRegisterAllDialects
+  MLIRRegisterAllExtensions
+  MLIRRegisterAllPasses
 )

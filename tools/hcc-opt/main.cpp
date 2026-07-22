@@ -1,28 +1,32 @@
 #include "hcc/Passes.h"
+#include "cim/CimDialect.h"
+#include "cim/CimPasses.h"
+#include "cimisa/CimisaDialect.h"
+#include "cimisa/CimisaPasses.h"
 
-#include "mlir/Dialect/Arith/IR/Arith.h"
-#include "mlir/Dialect/Func/IR/FuncOps.h"
-#include "mlir/Dialect/Linalg/IR/Linalg.h"
-#include "mlir/Dialect/ControlFlow/IR/ControlFlow.h"
-#include "mlir/Dialect/Math/IR/Math.h"
-#include "mlir/Dialect/Tensor/IR/Tensor.h"
 #include "mlir/IR/DialectRegistry.h"
+#include "mlir/InitAllDialects.h"
+#include "mlir/InitAllExtensions.h"
+#include "mlir/InitAllPasses.h"
 #include "mlir/Tools/mlir-opt/MlirOptMain.h"
 
+#include "llvm/Support/InitLLVM.h"
+
 int main(int argc, char **argv) {
+  llvm::InitLLVM y(argc, argv);
+
   mlir::DialectRegistry registry;
+  registry.insert<cim::CimDialect, cimisa::CimisaDialect>();
 
-  // Register only the dialects your IR and pass use.
-  registry.insert<mlir::func::FuncDialect,
-                  mlir::linalg::LinalgDialect,
-                  mlir::tensor::TensorDialect,
-                  mlir::arith::ArithDialect,
-                  mlir::math::MathDialect,
-                  mlir::cf::ControlFlowDialect>();
+  mlir::registerAllDialects(registry);
+  mlir::registerAllExtensions(registry);
+  mlir::registerAllPasses();
 
-  // Register your custom passes.
   hcc::registerHCCPasses();
+  cim::registerPasses();
+  cimisa::registerPasses();
 
-  return mlir::asMainReturnCode(
-      mlir::MlirOptMain(argc, argv, "HCC MLIR optimizer\n", registry));
+  return mlir::failed(mlir::MlirOptMain(argc, argv, "hcc-opt\n", registry))
+             ? 1
+             : 0;
 }
