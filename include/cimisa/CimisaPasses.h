@@ -24,6 +24,8 @@ createConvertCimisaToRuntimeCallPass();
 std::unique_ptr<mlir::Pass>
 createEmitCimisaBinaryPass(
     EmitCimisaBinaryOptions options = {});
+
+std::unique_ptr<mlir::Pass> createConvertLinalgToRuntimeCallPass();
 // std::unique_ptr<mlir::Pass> createDCEPass();
 // should add one binary generation one
 #define GEN_PASS_REGISTRATION

@@ -51,4 +51,11 @@ def ConvertCimisaToRuntimeCall : Pass<"convert-cimisa-to-runtime-call"> {
   let constructor = "cimisa::createConvertCimisaToRuntimeCallPass()";
 }
 
+def ConvertLinalgToRuntimeCall
+  : Pass<"convert-linalg-to-runtime-call", "mlir::ModuleOp"> {
+  let summary = "Lower bufferized linalg.matmul GEMV-like ops to runtime bridge calls";
+  let constructor = "cimisa::createConvertLinalgToRuntimeCallPass()";
+}
+
+
 // #endif

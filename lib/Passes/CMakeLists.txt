@@ -3,6 +3,7 @@ add_mlir_library(HCCPasses
   EmitCimisaBinary.cpp
   SplitCimisaHostDevice.cpp
   ConvertCimisaToRuntimeCallPass.cpp
+  ConvertLinalgToRuntimeCallPass.cpp
 
   DEPENDS
     MLIRCimPassesIncGen
